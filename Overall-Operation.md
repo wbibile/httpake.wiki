@@ -1,0 +1,80 @@
+# Overall Operation
+
+The operation of this authentication scheme is presented here as a sequence of HTTP request and responses .
+In the requests and responses shown:
+* Request methods and URLs are chosen arbitrarily
+* A typical non 401 response code is 200, this is an arbitrary choice.
+* Code segment shows a HTTP request or response
+    * Text in code segment are to be interpreted literally unless a variable is used
+         * Variables generally use bash variable syntax, more specifically a variable must match the PCRE regular expression "\$\w+|\$\{\w+\}".
+         * Note that variables are used for convenience and not part of the specification
+### Client issues an unauthenticated request 
+    GET /some/path
+### Server challenge 
+Server challenges the client. And expects the client to send the user name back.
+The challenge includes the authentication scheme and the password transformation
+* The password transformation is injected to the variable $transformation.
+```
+     401 Unauthorized
+     WWW-Authenticate: Httpake1-0_transformation
+```    
+### Client sends with the user name
+Client sends the user name.
+* The user name is injected into the variable $userName
+```
+    HEAD /
+    Authorization: Httpake1-0_$userName
+```
+### Server responds with the public key
+* Pickups and stores the userName from the request and responds as follows.
+* Compute server the public key and inject into variable $serverPublicKey
+* Compute server subject confirmation and inject into variable $serverSubjectConfirmation
+```
+    401 Unauthorized    
+    WWW-Authenticate: Httpake1-0
+    H-Public-Key:  $serverPublicKey
+    H-Subject-Confirmation: $serverSubjectConfirmation
+```
+
+### Client sends public key
+* Compute client public key and inject into $clientPublicKey
+* Compute client subject confirmation and inject into variable $clientSubjectConfirmation
+* Compute client subject signature using $clientSubjectSignature
+```
+    HEAD /
+    Authorization: Httpake1-0
+    H-Public-Key: client public key
+    H-Subject-Confirmation: $clientSubjectConfirmation
+    H-Signature: $clientSubjectSignature
+```
+### Server checks and acknowledges client
+The server checks the clients signature then.
+
+* Compute server subject confirmation and inject into variable $serverSubjectConfirmation
+* Compute server subject signature using $serverSubjectSignature
+```
+    200 OK
+    H-Subject-Confirmation: $serverSubjectConfirmation
+    H-Signature: $serverSubjectSignature
+```    
+### Client checks and acknowledges server 
+The client checks the servers signature and if successful then, it means that the client has successfully authenticated the client.
+
+###  Authenticated requests 
+The client must include the client subject confirmation and client signature headers.
+Note that these headers currently cannot be used to authenticate the request.
+
+* Compute client subject confirmation and inject into variable $clientSubjectConfirmation
+* Compute client subject signature using $clientSubjectSignature
+```
+    H-Subject-Confirmation: client  subject confirmation 
+    H-Signature: Client signature
+```  
+### Authenticated responses
+The server must include the server subject confirmation and server signature headers.
+Note that these headers currently cannot be used to authenticate the response. 
+``` 
+    200 OK
+    H-Subject-Confirmation: $serverSubjectConfirmation
+    H-Signature: $serverSubjectSignature
+```
