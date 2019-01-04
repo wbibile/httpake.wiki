@@ -14,7 +14,7 @@ The challenge includes the authentication scheme and the password transformation
 * The password transformation is injected to the variable $transformation.
 ```
      401 Unauthorized
-     WWW-Authenticate: Httpake1-0_transformation
+     WWW-Authenticate: Httpake1-0_$transformation
 ```    
 ### Client sends with the user name
 Client sends the user name.
