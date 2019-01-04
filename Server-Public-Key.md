@@ -15,7 +15,7 @@ pEncoded= base64StringOf(bigEndianBytesof(p))
 gEncoded= base64StringOf(bigEndianBytesof(g))
 AEncoded= base64StringOf(bigEndianBytesof(A))
 ```
-The resulting H-Public-Key response header is computed as follows 
+And the H-Public-Key response header is computed as follows 
 ```
 H-Public-Key: ${pEncoded}_${gEncoded}_${AEncoded}
 ```
@@ -25,7 +25,7 @@ H-Public-Key: AOjVC0yGtjsV/4xm6qfu00vub/jwPJeExgXJM/MqHS6r4mMWNDGSITSMrXzPjZZbiT
 ```
 
 ## Obtaining public key components 
-There number of strategies for obtaining the  public key components. No strategy is mandated by HttPake, however we will list a number of strategies here
+There are number of strategies for obtaining the  public key components. No strategy is mandated by HttPake, however we will list a number of strategies here
 
 * Generate new public key components every time a user authenticates 
    * This is CPU intensive and opens the door to DoS attacks
