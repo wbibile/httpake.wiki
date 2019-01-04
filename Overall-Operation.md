@@ -10,7 +10,7 @@ In the requests and responses shown:
     GET /some/path
 ### Server challenge 
 Server challenges the client. And expects the client to send the user name back.
-The challenge includes the authentication scheme and the password transformation
+The challenge includes the authentication scheme and the [[password transformation|Password Transformation]]
 * The password transformation is injected to the variable $transformation.
 ```
      401 Unauthorized
