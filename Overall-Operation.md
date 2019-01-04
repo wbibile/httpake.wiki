@@ -1,5 +1,3 @@
-# Overall Operation
-
 The operation of this authentication scheme is presented here as a sequence of HTTP request and responses .
 In the requests and responses shown:
 * Request methods and URLs are chosen arbitrarily
