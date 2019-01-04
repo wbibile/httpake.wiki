@@ -46,7 +46,7 @@ Client sends the user name.
     H-Signature: $clientSubjectSignature
 ```
 ### Server checks and acknowledges client
-The server checks the clients signature then.
+The server checks the clients signature then if successful acknowledges the client.
 
 * Compute server subject confirmation and inject into variable $serverSubjectConfirmation
 * Compute server subject signature using $serverSubjectSignature
@@ -56,8 +56,7 @@ The server checks the clients signature then.
     H-Signature: $serverSubjectSignature
 ```    
 ### Client checks and acknowledges server 
-The client checks the servers signature and if successful then, it means that the client has successfully authenticated the client.
-
+The client checks the servers signature and if successful acknowledges the server.
 ###  Authenticated requests 
 The client must include the client subject confirmation and client signature headers.
 Note that these headers currently cannot be used to authenticate the request.
