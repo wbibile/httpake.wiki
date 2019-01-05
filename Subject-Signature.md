@@ -1,4 +1,4 @@
-The subject signatures request/response headers are obtained using the following method.
+The "H-Signature" request/response headers are obtained using the following method.
 
 ### Obtain the subject string
 The subject string (````$subjectString````) is the value of the H-Subject-Confirmation header of the current request or response.
