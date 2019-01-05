@@ -52,6 +52,7 @@ Client sends the user name.
 The server checks the clients signature then if successful acknowledges the client.
 
 * Compute server subject confirmation and inject into variable $serverSubjectConfirmation
+* Using the client public key information [[compute HttPake key| HttPake Key]]
 * Compute server subject signature using $serverSubjectSignature
 ```
     200 OK
