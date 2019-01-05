@@ -40,7 +40,7 @@ Client sends the user name.
 * Compute client public key and inject into $clientPublicKey
 * Compute client subject confirmation and inject into variable $clientSubjectConfirmation
 * Using the server public key information [[compute HttPake key| HttPake Key]]
-* Compute client subject signature using $clientSubjectSignature and the HttPake key
+* Compute client [[subject signature|Subject Signature]]using $clientSubjectSignature and the HttPake key
 ```
     HEAD /
     Authorization: Httpake1-0
