@@ -2,10 +2,12 @@ The operation of this authentication scheme is presented here as a sequence of H
 In the requests and responses shown:
 * Request methods and URLs are chosen arbitrarily
 * A typical non 401 response code is 200, this is an arbitrary choice.
-* Code segment shows a HTTP request or response
+* Headers not used by HttPake are not shown 
+* Wiki code segments shows a HTTP request or response
     * Text in code segment are to be interpreted literally unless a variable is used
-         * Variables generally use bash variable syntax, more specifically the syntax is defined by PCRE regular expression "\\$\w+|\\$\{\w+\}".
-         * Note that variables are used for convenience and not part of the specification
+         * Variables generally use bash variable syntax.              
+              * A variable must match [[PCRE|https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions]]:   \\$\w+|\\$\{\w+\}.              
+         * Note that variables are used for convenience, they are not part of the specification
 ### Client issues an unauthenticated request 
     GET /some/path
 ### Server challenge 
