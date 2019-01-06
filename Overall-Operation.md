@@ -27,7 +27,7 @@ Client sends the user name.
 ```
 ### Server responds with the public key
 * Pickups and stores the userName from the request and responds as follows.
-* Compute [[server the public key|Server Public Key]] and inject into variable $serverPublicKey
+* Compute the [[server public key|Server Public Key]] and inject into variable $serverPublicKey
 * Compute server [[subject confirmation|Subject Confirmation]] and inject into variable $serverSubjectConfirmation
 ```
     401 Unauthorized    
