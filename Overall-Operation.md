@@ -37,7 +37,7 @@ Client sends the user name.
 ```
 
 ### Client sends public key
-* Compute client public key and inject into $clientPublicKey
+* Compute [[client public key|Client Public Key]] and inject into $clientPublicKey
 * Compute client [[subject confirmation|Subject-Confirmation]] and inject into variable $clientSubjectConfirmation
 * Using the server public key information [[compute HttPake key| HttPake Key]]
 * Compute client [[subject signature|Subject Signature]] using $clientSubjectSignature and the HttPake key
