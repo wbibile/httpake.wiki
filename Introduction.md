@@ -15,15 +15,15 @@ Due to the reduced risk of dictionary attacks, users are free to use relatively 
 Most existing authentication schemes authenticate the client (the user) however, they do not authenticate the server.
 This leaves the door open for phishing attacks (fake sites that pretend to be the original site), this may lead to passwords being stolen.
 
-If a browser based client is to authenticate the server then, it cannot do this by using hosted code (e.g. JavaScript) because, the client can't trust code hosted by an unauthenticated server.
-I suggest the following method 
+In addition to server authenticating the client, in HttPake the client must authenticate the server. However if a browser based client is to authenticate the server then, it cannot do this by using hosted code (e.g. JavaScript) because, the client can't trust code hosted by an unauthenticated server.
+Therefore the following method is suggested for HttPake
 * Use a HttpPake enabled browser plugin (not implemented/TODO)
    * User is expected to trust this plugin (could be signed using [[PKI|https://en.wikipedia.org/wiki/Public_key_infrastructure]])   
 * Instruct users that they should always use a trusted plugin to enter their password
-* The site should indicate that the user is not authenticated but should not proceed to authenticate 
+* The site should indicate that the user is not authenticated but, should not proceed to authenticate 
 * The user must manually trigger the plugin to perform authentication 
 
-For non-browser based clients the client software needs to be trusted by the user, this can be established by signing the software (using [[PKI|https://en.wikipedia.org/wiki/Public_key_infrastructure]]) 
+For non-browser based clients; the client software needs to be trusted by the user, this can be established by signing the software (using [[PKI|https://en.wikipedia.org/wiki/Public_key_infrastructure]]) 
 
 Modern browsers (and other clients) authenticate servers using TLS/[[PKI|https://en.wikipedia.org/wiki/Public_key_infrastructure]]. This is not a guarantee that site you authenticated against is not fake 
 because; it is possible for CA certificates to get issued for fake sites and/or, compromised certificate may not get revoked on time. This is not an issue with HttPake because, the client checks whether the server knows the users password.
@@ -34,7 +34,7 @@ HttPake provides secure HTTP session IDs, that is carried by all authenticated r
 
 ##  Issues
 Current version of HttPake is 1.0, this is reflected in the authentication scheme name "httpake1-0". 
-This version (1.0) an alpha, intended to gather input from the community to solve issues that, was deliberately left open.
+This version (1.0) is an alpha, intended to gather input from the community to solve issues that, was deliberately left open.
 
 
 #### HttPake does not authenticate requests and responses 
