@@ -38,9 +38,9 @@ Client sends the user name.
 
 ### Client sends public key
 * Compute client public key and inject into $clientPublicKey
-* Compute client subject confirmation and inject into variable $clientSubjectConfirmation
+* Compute client [[subject confirmation|Subject-Confirmation]] and inject into variable $clientSubjectConfirmation
 * Using the server public key information [[compute HttPake key| HttPake Key]]
-* Compute client [[subject signature|Subject Signature]]using $clientSubjectSignature and the HttPake key
+* Compute client [[subject signature|Subject Signature]] using $clientSubjectSignature and the HttPake key
 ```
     HEAD /
     Authorization: Httpake1-0
@@ -51,7 +51,7 @@ Client sends the user name.
 ### Server checks and acknowledges client
 The server checks the clients signature then if successful acknowledges the client.
 
-* Compute server subject confirmation and inject into variable $serverSubjectConfirmation
+* Compute server [[subject confirmation|Subject-Confirmation]] and inject into variable $serverSubjectConfirmation
 * Using the client public key information [[compute HttPake key| HttPake Key]]
 * Compute server subject signature using $serverSubjectSignature
 ```
@@ -62,17 +62,17 @@ The server checks the clients signature then if successful acknowledges the clie
 ### Client checks and acknowledges server 
 The client checks the servers signature and if successful acknowledges the server.
 ###  Authenticated requests 
-The client must include the client subject confirmation and client signature headers.
+The client must include the client [[subject confirmation|Subject-Confirmation]] and client signature headers.
 Note that these headers currently cannot be used to authenticate the request.
 
-* Compute client subject confirmation and inject into variable $clientSubjectConfirmation
+* Compute client [[subject confirmation|Subject-Confirmation]] and inject into variable $clientSubjectConfirmation
 * Compute client subject signature using $clientSubjectSignature
 ```
     H-Subject-Confirmation: client  subject confirmation 
     H-Signature: Client signature
 ```  
 ### Authenticated responses
-The server must include the server subject confirmation and server signature headers.
+The server must include the server [[subject confirmation|Subject-Confirmation]] and server signature headers.
 Note that these headers currently cannot be used to authenticate the response. 
 ``` 
     200 OK
