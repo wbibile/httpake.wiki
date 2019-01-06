@@ -49,31 +49,34 @@ Client sends the user name.
     H-Signature: $clientSubjectSignature
 ```
 ### Server checks and acknowledges client
-The server checks the clients signature then if successful acknowledges the client.
+The server checks the clients [[signature|Subject-Signature]] then if successful acknowledges the client.
 
 * Compute server [[subject confirmation|Subject-Confirmation]] and inject into variable $serverSubjectConfirmation
 * Using the client public key information [[compute HttPake key| HttPake Key]]
-* Compute server subject signature using $serverSubjectSignature
+* Compute server [[subject signature|Subject-Signature]] using $serverSubjectSignature
 ```
     200 OK
     H-Subject-Confirmation: $serverSubjectConfirmation
     H-Signature: $serverSubjectSignature
 ```    
 ### Client checks and acknowledges server 
-The client checks the servers signature and if successful acknowledges the server.
+The client checks the servers [[signature|Subject-Signature]] and if successful acknowledges the server.
 ###  Authenticated requests 
-The client must include the client [[subject confirmation|Subject-Confirmation]] and client signature headers.
+The client must include the client [[subject confirmation|Subject-Confirmation]] and client [[signature|Subject-Signature]] headers.
 Note that these headers currently cannot be used to authenticate the request.
 
 * Compute client [[subject confirmation|Subject-Confirmation]] and inject into variable $clientSubjectConfirmation
-* Compute client subject signature using $clientSubjectSignature
+* Compute client [[subject signature|Subject-Signature]] using $clientSubjectSignature
 ```
     H-Subject-Confirmation: client  subject confirmation 
     H-Signature: Client signature
 ```  
 ### Authenticated responses
-The server must include the server [[subject confirmation|Subject-Confirmation]] and server signature headers.
+The server must include the server [[subject confirmation|Subject-Confirmation]] and server [[signature|Subject-Signature]] headers.
 Note that these headers currently cannot be used to authenticate the response. 
+
+* Compute server [[subject confirmation|Subject-Confirmation]] and inject into variable $clientSubjectConfirmation
+* Compute server [[subject signature|Subject-Signature]] using $clientSubjectSignature
 ``` 
     200 OK
     H-Subject-Confirmation: $serverSubjectConfirmation
