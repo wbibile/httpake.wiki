@@ -1,4 +1,4 @@
-The "H-Public-Key" response headers are obtained using the following method.
+The "H-Public-Key" response headers (server public keys) are obtained using the following method.
 
 This header includes all public components shared by the server, as part of the Diffie-Hellman exchange. This includes the following components. 
 * Prime modulus 'p' 
