@@ -25,7 +25,7 @@ I suggest the following method
 
 For non-browser based clients the client software needs to be trusted by the user, this can be established by signing the software (using [[PKI|https://en.wikipedia.org/wiki/Public_key_infrastructure]]) 
 
-Modern browsers (and other clients) authenticate servers using TLS/[[PKI|https://en.wikipedia.org/wiki/Public_key_infrastructure]]. This is not a guarantee that site you authenticated against is not a fake 
+Modern browsers (and other clients) authenticate servers using TLS/[[PKI|https://en.wikipedia.org/wiki/Public_key_infrastructure]]. This is not a guarantee that site you authenticated against is not fake 
 because; it is possible for CA certificates to get issued for fake sites and/or, compromised certificate may not get revoked on time. This is not an issue with HttPake because, the client checks whether the server knows the users password.
     
 #### Secure session Identifiers
