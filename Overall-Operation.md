@@ -1,4 +1,4 @@
-The operation of this authentication scheme is presented here as a sequence of HTTP request and responses .
+The operation of this authentication scheme is presented here as a sequence of HTTP requests and responses .
 In the requests and responses shown:
 * Request methods and URLs are chosen arbitrarily
 * A typical non 401 response code is 200, this is an arbitrary choice.
