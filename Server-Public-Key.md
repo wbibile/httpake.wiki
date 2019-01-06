@@ -1,19 +1,30 @@
-Represents the public components used in the Diffie-Hellman exchange. This includes the following components 
+The "H-Public-Key" response headers are obtained using the following method.
+
+This header includes all public components shared by the server, as part of the Diffie-Hellman exchange. This includes the following components. 
 * Prime modulus 'p' 
-    * HttPake does not define the size of the prime modulus 
-* Generator g
-    * A generator of units of P 
-* Servers shared value A 
+    * Randomly generated large prime
+    * Note that HttPake does not define the size of the prime modulus (2048 bit is recommended) 
+* Generator 'g'
+    * That is ````(g^k)%P```` (where k∈ℕ+) is a cyclic generator of units of P 
+        * Where the units of natural number 'n' is defined as 
+              ````
+              U(n)≡{x∈ℕ+|x<n|gcd(x,n)=1}
+              ````
+        * For a prime number
+              ````
+                  U(p)≡{1,2,3,..., p-1})
+              ````
+
+* Servers shared value 'A' 
     ```
      a = servers secret.
-     A = ((g^a)%p)
-    Note: % is the modulo operator defined in C like languages (Not the (modulo n) operator). 
+     A = ((g^a)%p)   
     ```
 These values are encoded as follows 
 ```
-pEncoded= base64StringOf(bigEndianBytesof(p))
-gEncoded= base64StringOf(bigEndianBytesof(g))
-AEncoded= base64StringOf(bigEndianBytesof(A))
+pEncoded= base64StringOf(bigEndianBytesOf(p))
+gEncoded= base64StringOf(bigEndianBytesOf(g))
+AEncoded= base64StringOf(bigEndianBytesOf(A))
 ```
 And the H-Public-Key response header is computed as follows 
 ```
@@ -29,7 +40,7 @@ There are number of strategies for obtaining the  public key components. No stra
 
 * Generate new public key components every time a user authenticates 
    * This is CPU intensive and opens the door to DoS attacks
-   * Resulting key agreement is may be more secure.
+   * Resulting key agreement may be more secure.
 * Generate new public key components on server startup 
    * Supply these components when a client is authenticating 
 *  Similar to previous method, instead of generating one set of components, generate a pool of public key components 
