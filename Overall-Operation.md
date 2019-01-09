@@ -11,7 +11,7 @@ In the requests and responses shown:
 ### Client issues an unauthenticated request 
     GET /some/path
 ### Server challenge 
-Server challenges the client. And expects the client to send the user name back.
+Server challenges the client and expects the client to send the user name back.
 The challenge includes the authentication scheme and the [[password transformation|Password Transformation]]
 * The password transformation is injected to the variable $transformation.
 ```
@@ -26,7 +26,7 @@ Client sends the user name.
     Authorization: Httpake1-0_$userName
 ```
 ### Server responds with the public key
-* Pickups and stores the userName from the request and responds as follows.
+* Picks up and stores the userName from the request and responds as follows.
 * Compute the [[server public key|Server Public Key]] and inject into variable $serverPublicKey
 * Compute server [[subject confirmation|Subject Confirmation]] and inject into variable $serverSubjectConfirmation
 ```
